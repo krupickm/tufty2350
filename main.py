@@ -1,3 +1,12 @@
+import sys
+sys.path.append("/system")  # not on the path by default
+try:
+    import padmap
+    padmap.install()
+except Exception as e:
+    print("padmap:", e)
+sys.path.remove("/system")
+
 # Eat the wakeup button press to prevent it leaking into the menu
 badge.poll()
 
